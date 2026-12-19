@@ -212,7 +212,7 @@ def detect_package_prefix(repo_path: str | Path, tag: str, name: str) -> str | N
 
 
 def load_package_sources(repo_path: str | Path, tag: str, name: str) -> tuple[dict[str, str], str | None]:
-    """用 git archive 读取某个 tag 下包目录内的全部 .py 文件，返回 {模块名: 源码}。"""
+    """用 git archive 读取某个 tag 下包目录内的 .py 文件，返回 {模块名: 源码}（跳过 vendored 目录）。"""
     prefix = detect_package_prefix(repo_path, tag, name)
     if not prefix:
         return {}, None
@@ -231,6 +231,12 @@ def load_package_sources(repo_path: str | Path, tag: str, name: str) -> tuple[di
             rel = member.name[len(prefix) + 1:]
             if not rel.endswith(".py"):
                 continue
+            dir_parts = rel.split("/")[:-1]
+            if any(part in {"packages", "_vendor", "vendor", "vendored"} for part in dir_parts):
+                continue  # 忽略随包内置的第三方 vendored 代码
+            dir_parts = rel.split("/")[:-1]
+            if any(part in {"packages", "_vendor", "vendor", "vendored"} for part in dir_parts):
+                continue  # 忽略随包内置的第三方 vendored 代码
             extracted = tf.extractfile(member)
             if extracted is None:
                 continue
