@@ -1,0 +1,9 @@
+gitpython==3.2.1
+libcst==1.10.0
+z3-solver==5.5.0.0
+PySnooper==1.2.3
+pandas==3.1.2
+matplotlib==3.11.2
+Jinja2==3.1.6
+pytest==9.2.0
+pytest-cov==7.1.0
