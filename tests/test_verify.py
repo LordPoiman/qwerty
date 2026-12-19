@@ -83,3 +83,25 @@ def test_z3_boolean_comparison_equality():
 def test_z3_ifexp_mixed_bool_condition():
     status, _, _ = check_equivalence(_expr("1 if a else 0"), _expr("1 if a else 0"), ["a"])
     assert status == "equivalent"
+
+
+
+def test_z3_string_percent_vs_fstring():
+    old = _expr("'%s/%s' % (name, __version__)")
+    new = _expr("f'{name}/{__version__}'")
+    status, _, detail = check_equivalence(old, new, ["name", "__version__"])
+    assert status == "equivalent" and "mode=str" in detail
+
+
+def test_z3_string_replace_finds_counterexample():
+    old = _expr("markup.replace('[', '[[').replace(']', ']]')")
+    new = _expr("markup.replace('[', '[' + '[')")
+    status, cex, _ = check_equivalence(old, new, ["markup"])
+    assert status == "different" and "markup=" in cex
+
+
+def test_z3_string_replace_backslash_rule_diff():
+    old = _expr("markup.replace('[', '[[').replace(']', ']]')")
+    new = _expr("markup.replace('[', '\\[')")
+    status, cex, _ = check_equivalence(old, new, ["markup"])
+    assert status == "different" and "markup=" in cex
