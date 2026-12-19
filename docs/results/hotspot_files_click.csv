@@ -1,0 +1,11 @@
+﻿path,fix_count,churn
+click/core.py,76,1326
+test_options.py,32,2066
+click/_termui_impl.py,31,572
+click/types.py,28,699
+click/termui.py,24,311
+test_utils.py,21,393
+click/_compat.py,21,241
+click/utils.py,19,210
+click/_bashcomplete.py,16,397
+test_arguments.py,16,304

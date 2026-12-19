@@ -1,0 +1,28 @@
+{
+  "verify": {
+    "requests": {
+      "compared": 24,
+      "equivalent": 1,
+      "different": 0,
+      "unsupported": 23
+    },
+    "flask": {
+      "compared": 3,
+      "equivalent": 0,
+      "different": 0,
+      "unsupported": 3
+    },
+    "click": {
+      "compared": 12,
+      "equivalent": 0,
+      "different": 0,
+      "unsupported": 12
+    },
+    "rich": {
+      "compared": 13,
+      "equivalent": 0,
+      "different": 1,
+      "unsupported": 12
+    }
+  }
+}

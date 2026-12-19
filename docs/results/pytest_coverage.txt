@@ -1,0 +1,24 @@
+...................................                                      [100%]
+============================== warnings summary ===============================
+tests/test_verify.py::test_z3_string_replace_backslash_rule_diff
+  <unknown>:1: SyntaxWarning: invalid escape sequence '\['
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.16-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+qwerty\__init__.py        1      0   100%
+qwerty\__main__.py        3      3     0%
+qwerty\analyzer.py      240     28    88%
+qwerty\bugfix.py         44      1    98%
+qwerty\cli.py           106     14    87%
+qwerty\collector.py     105     15    86%
+qwerty\models.py         54      1    98%
+qwerty\report.py        145      0   100%
+qwerty\trace.py          20      7    65%
+qwerty\verify.py        364     77    79%
+-----------------------------------------
+TOTAL                  1082    146    87%
+35 passed, 1 warning in 19.44s

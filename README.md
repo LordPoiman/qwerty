@@ -74,11 +74,23 @@ git clone https://github.com/Textualize/rich.git qwerty-data/repos/rich
 .venv/Scripts/python.exe -m pytest -q --cov=qwerty --cov-report=term
 ```
 
-测试覆盖圈复杂度、signature 提取、修复提交识别、z3 等价性判定、pysnooper 追踪、SQLite 模型，以及用临时 git 仓库跑的端到端集成测试（采集→分析→验证→报告→CLI）。
+测试覆盖圈复杂度、signature 提取、修复提交识别、z3 等价性判定、pysnooper 追踪、SQLite 模型，以及用临时 git 仓库跑的端到端集成测试（采集→分析→验证→报告→CLI）。当前共 35 个测试全部通过，语句覆盖率 87%（详见 `docs/results/pytest_coverage.txt`）。
 
-## 报告与结果
+## 实验结果摘要（2026-12 实际运行）
 
-实验文档（《开源软件基础大作业.docx》）与模板位于工作区 `workspace`。项目仓库地址见课程提交文档文末。
+| 仓库 | 非合并提交 | 修复提交（占比） | 贡献者 | 前十占比 | 分析 tag 数 | API 变更（破坏性） |
+| --- | --- | --- | --- | --- | --- | --- |
+| requests | 4885 | 599（12.3%） | 794 | 64.9% | 161 | 417（97） |
+| flask | 3832 | 778（20.3%） | 871 | 61.2% | 55 | 723（238） |
+| click | 2210 | 419（19.0%） | 468 | 61.0% | 62 | 553（147） |
+| rich | 3395 | 578（17.0%） | 303 | 78.1% | 177 | 803（163） |
+
+- 四个项目合计 14,322 条非合并提交、455 个有效 release、2,496 处公有 API 变更（其中 645 处、25.8% 为破坏性变更）。
+- 修复热点集中在核心模块：requests/models.py（134 次）、flask/app.py（95 次）、click/core.py（76 次）、rich/console.py（93 次）。
+- z3 等价性验证：52 个被改写的纯表达式函数候选中 2 个可判定——`requests.utils.default_user_agent` 的百分号格式化改为 f-string 被判等价；`rich.markup.escape` 在 v5.0.0 的转义规则变化被判不等价并给出反例 `markup="]"`；其余 50 个超出建模范围。
+- 图表、HTML 报告与 pysnooper 轨迹见 `docs/results/`（入口 `docs/results/index.html`）；完整报告见 `docs/2026开源软件基础大作业-qwerty.docx`。
+
+项目 GitHub 仓库：https://github.com/LordPoiman/qwerty
 
 ## 许可证
 

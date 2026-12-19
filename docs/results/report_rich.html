@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>qwerty 开源项目演化分析报告 - rich</title>
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#d9e2ec; --accent:#3b6ea5; --bg:#f7f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; line-height:1.65; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 22px 60px; }
+  header.hero { background: linear-gradient(135deg,#24476e,#3b6ea5); color:#fff; border-radius:12px;
+                padding: 26px 30px; margin-bottom: 22px; }
+  header.hero h1 { margin:0 0 8px; font-size: 26px; letter-spacing: .5px; }
+  header.hero p { margin: 0; opacity:.9; font-size: 13.5px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 24px;
+          margin-bottom:20px; }
+  .repo-card h2 { margin:0 0 4px; font-size:22px; color:var(--accent); }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  .tiles { display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:14px 0 18px; }
+  .tile { background:#f4f7fa; border:1px solid #e4ebf2; border-radius:8px; padding:10px 12px; }
+  .tile .v { font-size:20px; font-weight:700; }
+  .tile .k { font-size:12px; color:var(--muted); }
+  h3 { font-size:16px; margin:18px 0 8px; border-left:4px solid var(--accent); padding-left:8px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; margin:8px 0 12px; }
+  th,td { border:1px solid #d5dde6; padding:6px 8px; text-align:left; }
+  th { background:#eef3f8; font-weight:600; }
+  code { background:#f0f3f7; padding:1px 5px; border-radius:4px; font-size:12px; }
+  figure { margin: 12px 0 18px; text-align:center; }
+  figure img { max-width:100%; border:1px solid var(--line); border-radius:8px; }
+  figcaption { color:var(--muted); font-size:12.5px; margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns:1fr; } }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>qwerty 开源项目演化分析报告：rich</h1>
+    <p>数据来源：本机完整克隆的 Git 历史（SQLite 表 qwerty 等）｜分析维度：提交节律、修复热点、API 演化、z3 等价性验证　| 生成时间：2026-12-19 17:08</p>
+  </header>
+
+  
+
+  
+  <div class="card repo-card">
+    <h2>rich</h2>
+    <div class="meta">2019-11-10 ~ 2026-12-14　|　最新分析版本 v15.0.0（共分析 177 个 release tag）</div>
+    <div class="tiles">
+      <div class="tile"><div class="v">3395</div><div class="k">非合并提交</div></div>
+      <div class="tile"><div class="v">578（17.0%）</div><div class="k">修复类提交</div></div>
+      <div class="tile"><div class="v">303</div><div class="k">贡献者 / 前十占 78.1%</div></div>
+      <div class="tile"><div class="v">38515</div><div class="k">最新版本代码行（100 个模块）</div></div>
+      <div class="tile"><div class="v">3.49</div><div class="k">平均圈复杂度（912 个函数）</div></div>
+      <div class="tile"><div class="v">803（破坏性 163）</div><div class="k">相邻版本 API 变更</div></div>
+      <div class="tile"><div class="v">0 / 1</div><div class="k">z3 等价 / 不等价（比较 13）</div></div>
+    </div>
+
+    <h3>API 演化概况</h3>
+    <table>
+      <tr><th>新增 API</th><th>删除 API</th><th>签名变更</th><th>其中破坏性变更</th><th>最新版本类数</th><th>最新版本函数数</th></tr>
+      <tr><td>536</td><td>66</td><td>201</td>
+          <td>163</td><td>181</td><td>912</td></tr>
+    </table>
+
+    <div class="grid2">
+      <div>
+        <h3>修复热点文件 Top5</h3>
+        <table>
+          <tr><th>文件</th><th>修复提交数</th><th>改动行</th></tr>
+          
+          <tr><td><code>rich/console.py</code></td><td>93</td><td>931</td></tr>
+          
+          <tr><td><code>rich/text.py</code></td><td>46</td><td>698</td></tr>
+          
+          <tr><td><code>rich/progress.py</code></td><td>38</td><td>313</td></tr>
+          
+          <tr><td><code>rich/pretty.py</code></td><td>38</td><td>231</td></tr>
+          
+          <tr><td><code>rich/markdown.py</code></td><td>35</td><td>486</td></tr>
+          
+        </table>
+      </div>
+      <div>
+        <h3>修复热点函数 Top5（hunk 启发式）</h3>
+        <table>
+          <tr><th>函数</th><th>命中次数</th></tr>
+          
+          <tr><td><code>install</code></td><td>37</td></tr>
+          
+          <tr><td><code>render</code></td><td>36</td></tr>
+          
+          <tr><td><code>divide_line</code></td><td>24</td></tr>
+          
+          <tr><td><code>test_markdown_render</code></td><td>23</td></tr>
+          
+          <tr><td><code>traverse</code></td><td>23</td></tr>
+          
+        </table>
+      </div>
+    </div>
+  </div>
+  
+
+  <footer>qwerty · 2026 开源软件基础课程大作业 · 所有统计均由程序从本地 git 历史直接计算</footer>
+</div>
+</body>
+</html>

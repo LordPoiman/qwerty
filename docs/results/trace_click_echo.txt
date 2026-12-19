@@ -1,0 +1,29 @@
+Source path:... qwerty-data/repos/click/src\click\utils.py
+Starting var:.. message = 'hello qwerty'
+Starting var:.. file = None
+Starting var:.. nl = True
+Starting var:.. err = False
+Starting var:.. color = None
+17:06:44.490692 call       235 def echo(
+17:06:44.491693 line       282     if file is None:
+17:06:44.491693 line       283         if err:
+17:06:44.491693 line       286             file = _default_text_stdout()
+Modified var:.. file = <_io.StringIO object at 0x000002630D9DBAC0>
+17:06:44.493199 line       290         if file is None:
+17:06:44.493199 line       293     match message:
+17:06:44.493199 line       294         case str() | bytes() | bytearray():
+17:06:44.493199 line       295             out = message
+New var:....... out = 'hello qwerty'
+17:06:44.493199 line       301     if nl:
+17:06:44.493199 line       302         if isinstance(out, str):
+17:06:44.493199 line       303             out += "\n"
+Modified var:.. out = 'hello qwerty\n'
+17:06:44.493199 line       307     if not out:
+17:06:44.493199 line       315     if isinstance(out, (bytes, bytearray)):
+17:06:44.493199 line       325     elif should_strip_ansi(file, resolve_color_default(color)):
+17:06:44.493199 line       326         out = strip_ansi(out)
+17:06:44.493199 line       328     file.write(out)  # type: ignore
+17:06:44.493199 line       329     file.flush()
+17:06:44.493199 return     329     file.flush()
+Return value:.. None
+Elapsed time: 00:00:00.002507

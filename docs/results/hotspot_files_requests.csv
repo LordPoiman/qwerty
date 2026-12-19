@@ -1,0 +1,11 @@
+﻿path,fix_count,churn
+requests/models.py,134,1194
+test_requests.py,112,1139
+requests/sessions.py,75,649
+requests/utils.py,55,415
+requests/adapters.py,30,284
+requests/auth.py,28,250
+requests/api.py,21,124
+test_utils.py,18,177
+requests/core.py,14,307
+requests/__init__.py,14,71

@@ -1,0 +1,11 @@
+﻿path,fix_count,churn
+rich/console.py,93,931
+rich/text.py,46,698
+rich/progress.py,38,313
+rich/pretty.py,38,231
+rich/markdown.py,35,486
+rich/table.py,34,580
+test_console.py,33,313
+rich/traceback.py,32,215
+rich/syntax.py,30,345
+rich/segment.py,29,582

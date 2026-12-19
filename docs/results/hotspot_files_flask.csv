@@ -1,0 +1,11 @@
+﻿path,fix_count,churn
+flask/app.py,95,974
+flask/helpers.py,53,322
+flask_tests.py,30,2998
+flask.py,28,360
+flask/cli.py,23,130
+flask/blueprints.py,22,175
+flask/ctx.py,19,141
+test_basic.py,18,328
+flask/testsuite/basic.py,17,1302
+docs/conf.py,17,242

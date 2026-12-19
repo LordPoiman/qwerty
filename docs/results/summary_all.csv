@@ -1,0 +1,5 @@
+﻿repo,commits,fix_commits,fix_ratio_pct,contributors,top10_share_pct,first_date,last_date,n_tags,n_modules,n_classes,n_functions,avg_complexity,loc,api_total,api_breaking,verify_equivalent,verify_different
+requests,4885,599,12.3,794,64.9,2011-02-13,2026-12-03,161,19,52,267,3.21,6385,417,97,1,0
+flask,3832,778,20.3,871,61.2,2010-04-06,2026-10-30,55,24,47,367,2.6,9199,723,238,0,0
+click,2210,419,19.0,468,61.0,2014-04-24,2026-12-09,62,17,88,583,3.29,12706,553,147,0,0
+rich,3395,578,17.0,303,78.1,2019-11-10,2026-12-14,177,100,181,912,3.49,38515,803,163,0,1
