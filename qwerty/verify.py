@@ -1,6 +1,9 @@
 """等价性验证模块：用 z3 判定单 return 表达式纯函数在重构前后是否等价。"""
 from __future__ import annotations
 
+import warnings
+
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 import ast
 import sqlite3
 from pathlib import Path

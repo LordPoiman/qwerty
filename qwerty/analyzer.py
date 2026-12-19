@@ -1,6 +1,9 @@
 """静态分析模块：ast 复杂度指标 + libcst 公有 API 签名提取与跨版本差异。"""
 from __future__ import annotations
 
+import warnings
+
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 import ast
 import io
 import sqlite3
