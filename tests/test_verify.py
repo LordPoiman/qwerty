@@ -1,0 +1,71 @@
+import ast
+
+from qwerty.verify import (
+    check_equivalence,
+    extract_single_expr_functions,
+)
+
+
+def _expr(src: str) -> ast.expr:
+    return ast.parse(src, mode="eval").body
+
+
+def test_extract_single_expr_functions():
+    src = '''
+def abs_old(x):
+    return x if x > 0 else -x
+
+def with_doc(x):
+    """docstring"""
+    return x + 1
+
+def multi(x):
+    y = x + 1
+    return y
+
+def with_default(x=1):
+    return x
+
+def _private(x):
+    return x
+
+class C:
+    def method(self, x):
+        return x
+'''
+    funcs = extract_single_expr_functions(src)
+    assert set(funcs) == {"abs_old", "with_doc"}
+    expr, args = funcs["with_doc"]
+    assert args == ["x"]
+    assert isinstance(expr, ast.BinOp)
+
+
+def test_z3_equivalent_abs_rewrite():
+    old = _expr("x if x > 0 else -x")
+    new = _expr("abs(x)")
+    status, cex, detail = check_equivalence(old, new, ["x"])
+    assert status == "equivalent"
+    assert cex == ""
+
+
+def test_z3_detects_different_and_gives_counterexample():
+    status, cex, _ = check_equivalence(_expr("x + 1"), _expr("x + 2"), ["x"])
+    assert status == "different"
+    assert "x=" in cex
+
+
+def test_z3_bool_expressions():
+    status, _, _ = check_equivalence(_expr("a and b"), _expr("b and a"), ["a", "b"])
+    assert status == "equivalent"
+
+
+def test_z3_unsupported_expression():
+    status, _, detail = check_equivalence(_expr("x // 2"), _expr("x // 2"), ["x"])
+    assert status == "unsupported"
+    assert detail
+
+
+def test_z3_ifexp_with_bool_param_unsupported_or_valid():
+    # 条件为整型比较：int 模式可直接判定
+    status, _, _ = check_equivalence(_expr("x if x >= 10 else 10"), _expr("max(x, 10)"), ["x"])
+    assert status == "equivalent"
