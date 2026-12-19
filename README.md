@@ -17,7 +17,7 @@ python -m venv .venv
 
 ## 准备数据
 
-默认数据目录为 `qwerty-data`，可用环境变量 `QWERTY_DATA_DIR` 或 `--data-dir` 指定：
+默认数据目录为项目根目录下的 `qwerty-data`，可用环境变量 `QWERTY_DATA_DIR` 或 `--data-dir` 指定：
 
 ```bash
 git clone https://github.com/psf/requests.git qwerty-data/repos/requests

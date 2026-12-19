@@ -16,7 +16,7 @@ from .models import connect
 from .report import BASE_REPOS, generate_reports
 from .verify import verify_repo
 
-DEFAULT_DATA_DIR = Path(os.environ.get("QWERTY_DATA_DIR", r"qwerty-data"))
+DEFAULT_DATA_DIR = Path(os.environ.get("QWERTY_DATA_DIR", "qwerty-data"))
 
 
 def _repos(value: str | None) -> list[str]:

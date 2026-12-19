@@ -1,5 +1,4 @@
 {
-  "out_dir": "qwerty-data\\reports",
   "figures": [
     "fig_commits_monthly.png",
     "fig_contributors.png",

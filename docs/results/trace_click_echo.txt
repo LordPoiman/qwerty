@@ -1,4 +1,4 @@
-Source path:... qwerty-data/repos/click/src\click\utils.py
+Source path:... click/src/click/utils.py
 Starting var:.. message = 'hello qwerty'
 Starting var:.. file = None
 Starting var:.. nl = True
