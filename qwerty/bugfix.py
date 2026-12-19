@@ -43,11 +43,20 @@ def top_fix_files(conn: sqlite3.Connection, repo: str, limit: int = 10) -> list[
     """按修复提交次数统计热点源代码文件（仅统计 .py，排除 CHANGES/文档等）。"""
     rows = conn.execute(
         """
+        WITH norm AS (
+            SELECT commit_hash, insertions, deletions,
+                   CASE WHEN path LIKE 'src/%' THEN substr(path, 5) ELSE path END AS p
+            FROM commit_file
+            WHERE repo = ? AND is_fix = 1 AND path LIKE '%.py'
+        ), norm2 AS (
+            SELECT commit_hash, insertions, deletions,
+                   CASE WHEN p LIKE 'tests/%' THEN substr(p, 7) ELSE p END AS path
+            FROM norm
+        )
         SELECT path,
                COUNT(DISTINCT commit_hash) AS fix_count,
                COALESCE(SUM(insertions + deletions), 0) AS churn
-        FROM commit_file
-        WHERE repo = ? AND is_fix = 1 AND path LIKE '%.py'
+        FROM norm2
         GROUP BY path
         ORDER BY fix_count DESC, churn DESC, path
         LIMIT ?
