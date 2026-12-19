@@ -55,8 +55,11 @@ def test_z3_detects_different_and_gives_counterexample():
 
 
 def test_z3_bool_expressions():
-    status, _, _ = check_equivalence(_expr("a and b"), _expr("b and a"), ["a", "b"])
+    status, _, _ = check_equivalence(_expr("(a > 0) and (b > 0)"), _expr("(b > 0) and (a > 0)"), ["a", "b"])
     assert status == "equivalent"
+    # 对任意整数，a and b 与 b and a 返回的操作数不同，z3 应能找到反例
+    status2, cex2, _ = check_equivalence(_expr("a and b"), _expr("b and a"), ["a", "b"])
+    assert status2 == "different" and "a=" in cex2
 
 
 def test_z3_unsupported_expression():
