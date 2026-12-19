@@ -61,14 +61,18 @@ def _to_z3(node: ast.expr, env: dict[str, z3.ExprRef]):
         left = _to_z3(node.left, env)
         right = _to_z3(node.comparators[0], env)
         op = node.ops[0]
-        mapping = {
-            ast.Lt: left < right, ast.Gt: left > right,
-            ast.LtE: left <= right, ast.GtE: left >= right,
-            ast.Eq: left == right, ast.NotEq: left != right,
-        }
-        for typ, expr in mapping.items():
-            if isinstance(op, typ):
-                return expr
+        if isinstance(op, ast.Lt):
+            return left < right
+        if isinstance(op, ast.Gt):
+            return left > right
+        if isinstance(op, ast.LtE):
+            return left <= right
+        if isinstance(op, ast.GtE):
+            return left >= right
+        if isinstance(op, ast.Eq):
+            return left == right
+        if isinstance(op, ast.NotEq):
+            return left != right
         raise Unsupported("unsupported compare op")
     if isinstance(node, ast.IfExp):
         cond = _to_z3(node.test, env)

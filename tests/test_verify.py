@@ -69,3 +69,14 @@ def test_z3_ifexp_with_bool_param_unsupported_or_valid():
     # 条件为整型比较：int 模式可直接判定
     status, _, _ = check_equivalence(_expr("x if x >= 10 else 10"), _expr("max(x, 10)"), ["x"])
     assert status == "equivalent"
+
+
+def test_z3_boolean_comparison_equality():
+    status, _, _ = check_equivalence(
+        _expr("(x > 0) == (y > 0)"), _expr("(y > 0) == (x > 0)"), ["x", "y"])
+    assert status == "equivalent"
+
+
+def test_z3_ifexp_mixed_bool_condition():
+    status, _, _ = check_equivalence(_expr("1 if a else 0"), _expr("1 if a else 0"), ["a"])
+    assert status == "equivalent"
