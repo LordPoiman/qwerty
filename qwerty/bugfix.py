@@ -40,14 +40,14 @@ def summarize_repo(conn: sqlite3.Connection, repo: str) -> dict:
 
 
 def top_fix_files(conn: sqlite3.Connection, repo: str, limit: int = 10) -> list[dict]:
-    """按修复提交次数统计热点文件。"""
+    """按修复提交次数统计热点源代码文件（仅统计 .py，排除 CHANGES/文档等）。"""
     rows = conn.execute(
         """
         SELECT path,
                COUNT(DISTINCT commit_hash) AS fix_count,
                COALESCE(SUM(insertions + deletions), 0) AS churn
         FROM commit_file
-        WHERE repo = ? AND is_fix = 1
+        WHERE repo = ? AND is_fix = 1 AND path LIKE '%.py'
         GROUP BY path
         ORDER BY fix_count DESC, churn DESC, path
         LIMIT ?
